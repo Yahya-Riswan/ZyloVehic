@@ -1,0 +1,392 @@
+@import 'variables';
+
+// ==========================================
+// LAYOUT WRAPPER
+// ==========================================
+.login-page-wrapper {
+  display: flex;
+  min-height: 100vh;
+  background-color: $color-pure-white;
+  font-family: $font-family-body;
+  overflow: hidden;
+
+  // Mobile: Stack vertically
+  flex-direction: column; 
+  
+  // Desktop: Side by Side
+  @media (min-width: 1024px) {
+    flex-direction: row;
+  }
+}
+
+// ==========================================
+// LEFT SIDE: DASHBOARD PREVIEW (LIGHT MODE)
+// ==========================================
+.dashboard-preview-section {
+  position: relative;
+  background-color: $color-zylo-light-grey; 
+  overflow: hidden;
+  
+  // Mobile: Header height
+  width: 100%;
+  height: 140px; // Shorter on mobile since text is gone
+  
+  // Desktop: Sidebar
+  @media (min-width: 1024px) {
+    width: 45%;
+    height: 100vh;
+    border-right: 1px solid darken($color-zylo-light-grey, 5%);
+  }
+
+  // Background Blobs (Pastel)
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.6;
+    z-index: 0;
+    
+    &.blob-1 {
+      width: 400px; height: 400px;
+      background: lighten($color-zylo-teal, 35%); // Very pale teal
+      top: -100px; right: -100px;
+    }
+    &.blob-2 {
+      width: 350px; height: 350px;
+      background: #E0E7FF; // Pale Indigo/Purple
+      bottom: -50px; left: -50px;
+    }
+  }
+
+  .preview-content {
+    position: relative;
+    z-index: 10;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+
+    .preview-header {
+      text-align: center;
+      margin-bottom: 2rem;
+      
+      .logo-display {
+        height: 3rem; 
+        object-fit: contain;
+        @media (min-width: 1024px) { height: 5rem; margin-bottom: 1rem; }
+      }
+    }
+
+    // THE MOCK DASHBOARD (Light Mode Cards)
+    .mock-dashboard {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      height: 320px;
+      display: none; // Hidden on mobile
+      
+      @media (min-width: 1024px) { display: block; }
+
+      .dashboard-card {
+        background: $color-pure-white;
+        border: 1px solid #FFFFFF; 
+        border-radius: 16px;
+        padding: 1.5rem;
+        position: absolute;
+        // Soft, high-quality shadow
+        box-shadow: 0 20px 40px -5px rgba(0, 0, 0, 0.08), 0 10px 15px -5px rgba(0, 0, 0, 0.04);
+        color: $color-zylo-dark;
+
+        .card-header {
+          display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;
+          .label { font-size: 0.85rem; color: $color-zylo-slate; font-weight: 600; }
+          .icon-wrap { 
+            background: $color-zylo-light-grey; padding: 6px; border-radius: 8px; color: $color-zylo-slate;
+            &.blue { background: #EFF6FF; color: #2563EB; }
+            &.teal { background: lighten($color-zylo-teal, 45%); color: darken($color-zylo-teal, 10%); }
+          }
+        }
+
+        // 1. Main Stats Card
+        &.main-stats {
+          top: 0; left: 0; right: 0;
+          z-index: 2;
+          height: 160px;
+          .big-number { 
+            font-family: $font-family-heading; font-size: 2.5rem; font-weight: 800; 
+            color: $color-zylo-dark; margin-bottom: 0.25rem; 
+          }
+          .trend { 
+            font-size: 0.85rem; font-weight: 600; color: darken($color-zylo-teal, 20%);
+            background-color: lighten($color-zylo-teal, 45%); 
+            display: inline-block; padding: 2px 8px; border-radius: 4px;
+          }
+        }
+
+        // 2. Leads Card (Floating Left)
+        &.leads-card {
+          bottom: 20px; left: -20px;
+          width: 240px;
+          z-index: 3;
+          .lead-row {
+            display: flex; align-items: center; gap: 12px;
+            .avatar { 
+              width: 36px; height: 36px; background: #FEF3C7; color: #D97706; 
+              border-radius: 50%; display: flex; align-items: center; justify-content: center; 
+              font-weight: 700; font-size: 0.85rem;
+            }
+            .lead-info { 
+              flex: 1;
+              .name { font-size: 0.95rem; font-weight: 700; color: $color-zylo-dark; }
+              .status { font-size: 0.75rem; color: $color-zylo-slate; }
+            }
+            .msg-icon { color: $color-zylo-slate; opacity: 0.5; }
+          }
+        }
+
+        // 3. Inventory Card (Floating Right)
+        &.inventory-card {
+          bottom: 70px; right: -30px;
+          width: 190px;
+          z-index: 1;
+          background: #F8FAFC; 
+          .progress-bar {
+            height: 6px; background: #E2E8F0; border-radius: 3px; margin-bottom: 8px;
+            .fill { height: 100%; background: $color-zylo-teal; border-radius: 3px; }
+          }
+          .sub-text { font-size: 0.75rem; color: $color-zylo-slate; font-weight: 500; }
+        }
+      }
+    }
+  }
+}
+
+// ==========================================
+// RIGHT SIDE: FORM SECTION
+// ==========================================
+.login-form-section {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: $color-pure-white;
+  padding: 2rem;
+  
+  // Overlap on mobile for style
+  @media (max-width: 1023px) {
+    margin-top: -2rem; 
+    border-top-left-radius: 2rem;
+    border-top-right-radius: 2rem;
+    position: relative;
+    z-index: 20;
+    min-height: calc(100vh - 120px);
+  }
+
+  .form-container {
+    width: 100%;
+    max-width: 400px;
+
+    .mobile-header {
+      display: none; // Hidden on Desktop
+      text-align: center; margin-bottom: 2rem;
+      @media (max-width: 1023px) { display: block; }
+      .logo-dark { height: 3rem; }
+    }
+
+    .text-header {
+      margin-bottom: 2.5rem;
+      h2 { font-size: 2rem; font-weight: 800; color: $color-zylo-dark; font-family: $font-family-heading; margin-bottom: 0.5rem; }
+      p { color: $color-zylo-slate; font-size: 0.95rem; }
+    }
+
+    form {
+      .input-group {
+        margin-bottom: 1.5rem;
+        label { display: block; font-size: 0.875rem; font-weight: 600; color: $color-zylo-dark; margin-bottom: 0.5rem; }
+        
+        .input-wrapper {
+          position: relative;
+          
+          .field-icon {
+            position: absolute; left: 1rem; top: 50%; transform: translateY(-50%);
+            color: $color-zylo-slate;
+          }
+
+          input {
+            width: 100%;
+            padding: 0.875rem 1rem 0.875rem 2.75rem; // Space for icon
+            border-radius: 0.5rem;
+            border: 1px solid lighten($color-zylo-slate, 30%);
+            background-color: $color-zylo-light-grey;
+            font-size: 0.95rem;
+            color: $color-zylo-dark;
+            outline: none;
+            transition: all 0.2s;
+
+            &::placeholder { color: lighten($color-zylo-slate, 15%); }
+
+            &:focus {
+              background-color: $color-pure-white;
+              border-color: $color-zylo-teal;
+              box-shadow: 0 0 0 3px rgba($color-zylo-teal, 0.15);
+            }
+          }
+
+          .toggle-password {
+            position: absolute; right: 1rem; top: 50%; transform: translateY(-50%);
+            background: none; border: none; color: $color-zylo-slate; cursor: pointer;
+            &:hover { color: $color-zylo-dark; }
+          }
+        }
+      }
+
+      .form-actions {
+        display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;
+        font-size: 0.875rem;
+
+        .checkbox-container {
+          display: flex; align-items: center; gap: 0.5rem; cursor: pointer; color: $color-zylo-slate;
+          input { accent-color: $color-zylo-teal; width: 16px; height: 16px; }
+        }
+
+        .forgot-pass {
+          color: $color-zylo-dark; font-weight: 600; text-decoration: none;
+          &:hover { color: $color-zylo-teal; text-decoration: underline; }
+        }
+      }
+
+      .btn-login {
+        width: 100%;
+        padding: 0.875rem;
+        background-color: $color-zylo-teal;
+        color: $color-zylo-dark; 
+        font-family: $font-family-body;
+        font-weight: 700;
+        font-size: 1rem;
+        border: none; border-radius: 0.5rem;
+        cursor: pointer;
+        display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+        transition: all 0.2s;
+
+        &:hover {
+          background-color: darken($color-zylo-teal, 10%);
+          transform: translateY(-1px);
+        }
+        &:disabled {
+          opacity: 0.7; cursor: not-allowed;
+        }
+      }
+    }
+
+    .social-login {
+      margin-top: 2rem; text-align: center; font-size: 0.9rem; color: $color-zylo-slate;
+      a { color: $color-zylo-teal; font-weight: 700; text-decoration: none; }
+    }
+  }
+}
+
+// ==========================================
+// SECURITY VISUAL (Left Side)
+// ==========================================
+.dashboard-preview-section {
+  transition: background-color 0.5s ease;
+
+  &.security-mode {
+    background-color: #0F172A; // Darker Blue/Slate for Security feel
+    
+    // Change blob colors for security mode
+    .blob { opacity: 0.3; }
+    .blob-1 { background: #3B82F6; } // Blue
+    .blob-2 { background: #10B981; } // Green
+  }
+
+  // The Lock Animation
+  .security-visual {
+    text-align: center;
+    color: white;
+    margin-top: 2rem;
+
+    .shield-container {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      .shield-glow {
+        position: absolute; width: 100%; height: 100%;
+        background: radial-gradient(circle, rgba($color-zylo-teal, 0.4) 0%, transparent 70%);
+        animation: pulse 2s infinite;
+      }
+
+      .shield-icon { color: $color-zylo-teal; position: relative; z-index: 2; }
+
+      .floating-key {
+        position: absolute; bottom: -10px; right: -10px;
+        background: white; color: $color-zylo-dark;
+        padding: 8px; border-radius: 50%;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        animation: float 3s ease-in-out infinite;
+        z-index: 3;
+      }
+    }
+
+    h3 { font-family: $font-family-heading; font-size: 1.75rem; margin-bottom: 0.5rem; }
+    p { color: rgba(255,255,255,0.7); max-width: 300px; margin: 0 auto; line-height: 1.5; }
+  }
+}
+
+// ==========================================
+// RESET FORM STYLES (Right Side)
+// ==========================================
+.login-form-section {
+  .reset-container {
+    width: 100%;
+    
+    .back-link {
+      background: none; border: none; cursor: pointer;
+      display: flex; align-items: center; gap: 0.5rem;
+      color: $color-zylo-slate; font-weight: 600; margin-bottom: 2rem;
+      transition: color 0.2s;
+      &:hover { color: $color-zylo-dark; }
+    }
+
+    // OTP Input Styling
+    .otp-wrapper {
+      .otp-input {
+        text-align: center;
+        letter-spacing: 0.5rem;
+        font-size: 1.5rem;
+        font-weight: 800;
+        padding-left: 0 !important; // Override icon padding
+      }
+    }
+
+    .resend-timer {
+      text-align: center; margin-top: 1.5rem; font-size: 0.9rem; color: $color-zylo-slate;
+      button { background: none; border: none; color: $color-zylo-teal; font-weight: 700; cursor: pointer; text-decoration: underline; }
+    }
+  }
+  
+  .link-btn {
+    background: none; border: none; cursor: pointer;
+    color: $color-zylo-dark; font-weight: 600;
+    &:hover { color: $color-zylo-teal; text-decoration: underline; }
+  }
+}
+
+// Animations
+@keyframes pulse {
+  0% { transform: scale(0.9); opacity: 0.5; }
+  50% { transform: scale(1.1); opacity: 0.8; }
+  100% { transform: scale(0.9); opacity: 0.5; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}

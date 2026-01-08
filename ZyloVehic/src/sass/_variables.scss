@@ -1,0 +1,46 @@
+// ==========================================
+// Color Palette (Zylovehic)
+// ==========================================
+
+// Fonts Import
+@font-face {
+  font-family: 'Hero';
+  src: url('/fonts/HeroLight-Regular.otf');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap; 
+}
+@font-face {
+  font-family: 'Hero';
+  src: url('/fonts/HeroLight-Bold.otf');
+  font-weight: 700;
+  font-style: normal;
+}
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+// Primary Brand
+$color-zylo-teal:       #1DE9B6; // Primary Buttons, Links, Highlights
+$color-zylo-dark:       #2D2E32; // Primary Background, Main Text
+
+// Neutrals & Secondary
+$color-zylo-slate:      #64748B; // Secondary Text, Taglines, Borders
+$color-zylo-light-grey: #F1F5F9; // Dashboard Backgrounds
+$color-pure-white:      #FFFFFF; // Cards, Standard Backgrounds
+
+// Utility
+$color-error-red:       #EF4444; // System Error, Delete Actions
+
+// ==========================================
+// Typography
+// ==========================================
+
+// Font Stacks
+$font-family-heading:   'Hero', 'Helvetica Neue', Arial, sans-serif;
+$font-family-body:      'Poppins', sans-serif;
+
+// Font Weights
+$weight-light:          300;
+$weight-regular:        400;
+$weight-medium:         500;
+$weight-semi-bold:      600;
+$weight-bold:           700;

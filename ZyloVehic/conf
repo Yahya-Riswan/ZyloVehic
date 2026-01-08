@@ -1,0 +1,19 @@
+module.exports = {
+  theme: {
+    extend: {
+      fontFamily: {
+        // Use 'Outfit' for your main titles (matches your Logo vibe)
+        sans: ['Inter', 'sans-serif'],
+        heading: ['Outfit', 'sans-serif'],
+      },
+      colors: {
+        zylo: {
+          teal: '#1DE9B6',
+          dark: '#2D2E32',
+          slate: '#64748B',
+          light: '#F1F5F9',
+        }
+      }
+    }
+  }
+}
